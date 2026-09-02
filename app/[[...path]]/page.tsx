@@ -16,7 +16,7 @@ export async function generateStaticParams() {
 export default async function Page({ params }: { params: Promise<{ path?: string[] }> }) {
   const path = '/' + ((await params)?.path ?? []).join('/')
   const snapshot = await client.getPageSnapshot(path, {
-    siteVersion: getSiteVersion(),
+    siteVersion: await getSiteVersion(),
   })
 
   if (snapshot == null) return notFound()
